@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图拉斯自营充电宝产品矩阵</title>
+<style>
+  :root{--ink:#1d2532;--line:#dce3ef;--muted:#768293;--blue:#4366cb;--red:#ce5757}
+  *{box-sizing:border-box}body{margin:0;background:#eaf0f7;color:var(--ink);font:14px/1.45 "Microsoft YaHei","PingFang SC",Arial,sans-serif}button,input{font:inherit}
+  .toolbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dce2eb;box-shadow:0 3px 16px #1522380e;display:flex;align-items:center;gap:12px;padding:10px 17px;min-height:68px}.brand{display:flex;align-items:center;gap:9px;margin-right:auto}.brand-mark{width:34px;height:34px;border-radius:10px;background:#1c2d4b;color:#fff;display:grid;place-items:center;font-weight:800}.brand strong{display:block;font-size:15px}.brand small{display:block;font-size:10px;color:#8290a1}.controls{display:flex;gap:6px;align-items:center;background:#f5f7fb;border:1px solid #e4eaf2;border-radius:10px;padding:4px}.controls button,.toolbar>a{border:1px solid #d0d8e6;border-radius:8px;padding:6px 10px;background:#fff;color:#32415b;text-decoration:none;cursor:pointer;white-space:nowrap}.controls input{width:100px;accent-color:#2b477e}.controls output{min-width:43px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}.search{width:200px;border:1px solid #d0d8e6;border-radius:8px;padding:7px 10px;outline:none}.search:focus{border-color:#5d78c0;box-shadow:0 0 0 3px #5d78c020}
+  .notice{max-width:1160px;margin:12px auto 0;padding:9px 13px;border:1px solid #e9d39a;background:#fff8e9;color:#7a5d1c;border-radius:8px;font-size:12px;text-align:center}.help{text-align:center;color:#69778a;font-size:12px;margin:5px 0 2px}
+  .viewer{width:100%;height:calc(100vh - 132px);min-height:480px;overflow:auto;padding:15px 18px 25px;cursor:grab}.viewer.dragging,.viewer.dragging *{cursor:grabbing!important;user-select:none}.stage{position:relative;margin:0 auto;overflow:clip}.sheet{width:4320px;margin:0;background:#fff;border:1px solid #dce4ee;border-radius:14px;padding:42px 48px 34px;box-shadow:0 16px 45px #14203719;transform-origin:top left}.sheet h1{text-align:center;font-size:50px;line-height:1.2;margin:0}.subtitle{text-align:center;font-size:18px;font-weight:700;color:#cc5959;margin:8px 0 20px}.legend{display:flex;gap:8px;align-items:center;margin-bottom:22px}.legend span{border:1px solid #e2e7ee;border-radius:5px;padding:5px 9px;color:#5f6b7b;font-size:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.dot.confirmed{background:#4d87a7}.dot.candidate{background:#d78a58}.dot.pending{background:#9da8b7}
+  .chart{height:1100px;position:relative;padding-left:85px;padding-bottom:65px}.axis-title{position:absolute;left:0;top:-11px;font-weight:700}.yaxis{position:absolute;left:70px;top:7px;bottom:65px;border-left:2px solid #313944}.grid{position:absolute;left:84px;right:0;border-top:1px dashed #d0d7e3}.ytick{position:absolute;left:0;width:61px;text-align:right;transform:translateY(-50%);font-weight:750;color:#4d5868}.plot{position:relative;width:100%;height:100%;display:flex}.group{position:relative;height:100%;flex:none;border-right:1px dashed #c4cfe4}.group-name{position:absolute;left:3px;right:3px;bottom:-61px;height:52px;background:#1b1e25;color:white;display:grid;place-items:center;font-size:19px;font-weight:750;border-radius:3px}.group-count{position:absolute;top:-20px;left:10px;font-size:11px;color:#8d98a8}
+  .card{position:absolute;width:240px;height:112px;border:1px solid var(--border);background:var(--bg);border-radius:9px;box-shadow:0 3px 9px #18263a16;padding:9px;display:flex;gap:9px;cursor:pointer;z-index:2;transition:transform .16s,box-shadow .16s}.card[hidden]{display:none}.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22px #18263a35;outline:2px solid #5373cb;outline-offset:1px}.card.confirmed{--border:#7cafc1;--bg:#eff8fb}.card.candidate{--border:#e2a578;--bg:#fff8f1}.card.pending{--border:#c4cbd5;--bg:#f7f8fa}.photo{width:78px;min-width:78px;height:89px;border-radius:6px;background:#fff;border:1px solid #e3e8ee;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain}.photo-placeholder{font-size:10px;color:#a0aab8;text-align:center}.card-main{min-width:0;display:flex;flex-direction:column;justify-content:space-between}.card-name{font-size:12px;font-weight:750;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card-model{font-size:11px;color:#607188;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:3px}.card-price{font-size:15px;color:#c64f4f;font-weight:800}.card-price.unknown{font-size:10px;color:#929eae;font-weight:500}.sku{font-size:10px;color:#6c7888;white-space:nowrap}.footer{display:flex;justify-content:space-between;border-top:1px solid #e8ecf1;color:#7b8797;font-size:11px;padding-top:12px;margin-top:7px}
+  dialog{border:0;border-radius:16px;padding:0;width:880px;max-width:calc(100vw - 24px);max-height:calc(100vh - 30px);overflow:auto;box-shadow:0 25px 85px #111b3059}dialog::backdrop{background:#17243aa8}.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:17px 22px;border-bottom:1px solid #e4e9ef}.dialog-head h2{font-size:21px;margin:0}.dialog-head button{border:0;background:#f0f3f7;border-radius:8px;padding:7px 11px;cursor:pointer}.dialog-body{display:grid;grid-template-columns:290px 1fr;gap:22px;padding:22px}.dialog-photo{width:290px;height:290px;display:grid;place-items:center;background:#f7f9fb;border:1px solid #e4e9ef;border-radius:11px}.dialog-photo img{width:100%;height:100%;object-fit:contain}.dialog-photo .photo-placeholder{font-size:16px}.detail dl{display:grid;grid-template-columns:106px 1fr;gap:10px 14px;margin:0}.detail dt{color:#8190a1}.detail dd{margin:0;font-weight:650}.docs{border-top:1px solid #e5eaf0;margin-top:16px;padding-top:13px}.docs h3{font-size:14px;margin:0 0 8px}.docs a{display:inline-block;margin:0 7px 7px 0;padding:6px 9px;background:#eef3fc;color:#3154a6;border-radius:6px;text-decoration:none}.docs a:hover{text-decoration:underline}.dialog-note{color:#8c98a7;font-size:11px;margin:4px 0 0}
+  @media(max-width:850px){.toolbar{flex-wrap:wrap}.brand{width:100%}.search{width:160px}.controls{order:3;width:100%}.controls input{flex:1}.viewer{height:calc(100vh - 245px)}.dialog-body{display:block}.dialog-photo{width:100%;height:220px;margin-bottom:16px}.notice{margin:9px}.help{margin:4px 9px}}
+  @media print{@page{size:A2 landscape;margin:7mm}.toolbar,.notice,.help,dialog{display:none!important}body{background:white}.viewer{overflow:visible;height:auto;padding:0}.stage{overflow:visible;width:4320px!important;height:auto!important}.sheet{transform:scale(.55)!important;box-shadow:none;border:0}}
+</style>
+
+<style id="product-detail-design">
+  .matrix-switch{display:inline-flex;flex-shrink:0;align-items:center;padding:7px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#233c62;text-decoration:none;font-size:14px;font-weight:650}
+  .matrix-switch:hover{background:#edf4ff}
+  dialog.product-detail{box-sizing:border-box;width:min(1080px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid #dce5f1;border-radius:20px;color:#172641;background:white;box-shadow:0 32px 100px #12234259;overscroll-behavior:contain}
+  .product-detail::backdrop{background:#142135b3}
+  .product-detail .dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 26px;background:#fff;border-bottom:1px solid #dce5f1}
+  .product-detail .dialog-head h2{margin:0;font-size:clamp(20px,3vw,28px);line-height:1.25;text-wrap:balance}
+  .product-detail .dialog-head button{flex-shrink:0;min-height:40px;padding:7px 14px;border:1px solid #d5deeb;border-radius:9px;background:#f5f8fc;color:#20385d;cursor:pointer}
+  .product-detail .dialog-body{display:grid;grid-template-columns:minmax(250px,38%) minmax(0,1fr);gap:24px;padding:24px 26px;align-items:start}
+  .product-detail .detail-media{margin:0;min-width:0}
+  .product-detail img#detailImage,.product-detail .dialog-photo{display:grid;place-items:center;width:100%;height:350px;border:1px solid #dce5f1;border-radius:14px;background:#f6f8fc;object-fit:contain}
+  .product-detail .dialog-photo img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+  .product-detail figcaption,.product-detail .dialog-note{margin:8px 0 0;color:#4c607b;font-size:13px;line-height:1.5}
+  .product-detail .detail-copy{min-width:0}
+  .product-detail .detail-copy h3{margin:0 0 10px;color:#233f67;font-size:16px}
+  .product-detail .detail-copy dl{margin:0;display:grid;grid-template-columns:minmax(90px,23%) minmax(0,1fr);gap:0;border:1px solid #dce5f1;border-radius:12px;overflow:hidden;background:#fff}
+  .product-detail .detail-copy dt,.product-detail .detail-copy dd{margin:0;padding:10px 12px;border-bottom:1px solid #e8edf5;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+  .product-detail .detail-copy dt{color:#506681;background:#f5f8fc}
+  .product-detail .detail-copy dd{color:#172641;font-weight:600}
+  .product-detail .detail-copy dt:nth-last-child(2),.product-detail .detail-copy dd:last-child{border-bottom:0}
+  .product-detail .docs{margin:20px 0 0;padding:0;border:0}
+  .product-detail .docs a{display:inline-flex;align-items:center;min-height:42px;padding:8px 12px;margin:0 7px 7px 0;border-radius:8px;background:#edf3ff;color:#254d9a;font-size:14px;font-weight:650;text-decoration:none}
+  .product-detail .docs a:hover{text-decoration:underline}
+  .product-detail :focus-visible,.matrix-switch:focus-visible{outline:2px solid #3566bc;outline-offset:2px}
+  @media(max-width:680px){
+    dialog.product-detail{width:calc(100% - 16px);max-height:calc(100dvh - 16px);border-radius:14px}
+    .product-detail .dialog-head{padding:14px}
+    .product-detail .dialog-body{grid-template-columns:1fr;padding:14px;gap:16px}
+    .product-detail img#detailImage,.product-detail .dialog-photo{height:min(32dvh,240px)}
+    .product-detail .detail-copy dl{grid-template-columns:minmax(82px,27%) minmax(0,1fr)}
+    .product-detail .detail-copy dt,.product-detail .detail-copy dd{padding:8px;font-size:14px}
+  }
+  @media print{.product-detail{display:none!important}}
+</style>
+
+<style>
+  .sku-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin-top:12px}
+  .sku-photos button{display:grid;gap:4px;justify-items:center;min-width:0;padding:5px 2px;border:1px solid #cbd7e6;border-radius:8px;background:#fff;color:#20385d;cursor:pointer}
+  .sku-photos button[aria-pressed="true"]{border-color:#315aa1;background:#eef4ff}
+  .sku-photos img{width:48px;height:48px;object-fit:contain}
+  .sku-photos span{font-size:11px;overflow-wrap:anywhere}
+</style>
+
+<style>
+  .card .card-main{flex:1;justify-content:center;gap:3px}
+  .card .card-model,.card .card-power{font-size:11px;line-height:1.22;color:#435c7b}
+  .card .card-price{white-space:nowrap;font-size:14px}
+  .card .card-price.unknown{font-size:11px}
+  .product-detail .docs .doc-missing{color:#546984;font-size:14px;margin:0 0 8px}
+</style>
+
+<style id="standard-badge-style">
+  .standard-badge{position:absolute;top:0;left:0;display:inline-flex;align-items:center;justify-content:center;
+    z-index:3;min-width:21px;height:20px;padding:0 4px;border-radius:8px 0 7px 0;
+    background:#08714b;color:white;font-size:12px;font-weight:800;line-height:1;pointer-events:none}
+</style>
+<style>
+  body{background:#edf2f8}
+  .matrix-view{display:inline-flex;flex:none;gap:2px;padding:3px;border:1px solid #dce5f0;border-radius:10px;background:#edf3fa}
+  .matrix-view button{border:0;border-radius:7px;padding:5px 11px;background:transparent;color:#344867;white-space:nowrap;font-weight:700;cursor:pointer}
+  .matrix-view button[aria-pressed="true"]{background:#254b79;color:#fff}
+  .matrix-view button:focus-visible{outline:2px solid #4173c5;outline-offset:2px}
+  .help{font-size:12px;color:#50627a}
+  .sheet{padding:18px 20px 12px;border-color:#d9e3ef;border-radius:20px;box-shadow:0 10px 36px #203e6512}
+  .sheet-heading{display:flex;align-items:baseline;gap:14px 25px;flex-wrap:wrap;margin-bottom:8px}
+  .sheet h1{text-align:left;font-size:48px;font-weight:800;letter-spacing:.015em;color:#172b45}
+  .sheet .subtitle{text-align:left;margin:0;color:#546984;font-size:21px;font-weight:650}
+  .legend{margin:0 0 8px;gap:9px;flex-wrap:wrap}
+  .legend span{border:1px solid #e0e9f4;border-radius:8px;background:#f6f9fd;padding:4px 10px;font-size:17px;color:#405876}
+  .legend .dot{width:11px;height:11px;vertical-align:1px}
+  .chart{padding-left:94px;padding-bottom:10px}
+  .chart .yaxis{left:91px;top:71px;bottom:9px;border-left:1px solid #92a8c1}
+  .chart .xaxis{position:absolute;top:0;right:1px;color:#3d5472;font-weight:750;font-size:20px}
+  .chart .axis-title{top:52px;font-size:18px;color:#3d5472;white-space:nowrap}
+  .chart .ytick{left:0;width:82px;font-size:21px;color:#3d5472;font-variant-numeric:tabular-nums}
+  .chart .grid{left:92px;border-color:#d2dfed;pointer-events:none}
+  .chart .group{border-right:1px solid #e4ecf5;background:#fafcff}
+  .chart .group:nth-child(even){background:#f2f7fc}
+  .chart .group-name{top:22px;bottom:auto;left:6px;right:6px;height:37px;border:1px solid #dce7f4;border-radius:9px;background:#e7f0fb;color:#223e63;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+  .chart .card{width:239px;height:106px;padding:7px;gap:8px;border:1px solid #b3c8e1;border-radius:12px;background:#fff;box-shadow:0 3px 7px #243b5518}
+  .chart .card.candidate{border-color:#daaf8e}.chart .card.pending{border-color:#bac5d5}
+  .chart .card:hover,.chart .card:focus-visible{z-index:4}
+  .chart .card .photo{width:54px;min-width:54px;height:100%;border:0;border-radius:8px;background:#f5f8fc}
+  .chart .card .card-main{gap:2px;justify-content:space-between}
+  .chart .card .card-name{font-size:22px;line-height:1.04;color:#122b48;letter-spacing:-.02em}
+  .chart .card .card-meta{display:flex;align-items:center;gap:5px;min-width:0;line-height:1}
+  .chart .card .card-model{font-size:14px;color:#50627a;font-weight:650}
+  .chart .card .card-bottom{justify-content:space-between;gap:5px;align-items:baseline;white-space:nowrap}
+  .chart .card .card-power{font-size:22px;line-height:1;color:#304d6f;font-weight:750;letter-spacing:-.04em}
+  .chart .card .card-price{font-size:24px;line-height:1;letter-spacing:-.04em;color:#194d7f}
+  .chart .card .card-price.unknown,.chart .card .card-power.unknown{font-size:15px;color:#586a80}
+  .chart .card .card-price.reference{color:#864316}
+  .chart .card .reference-label{margin-right:2px;font-size:14px;font-weight:650}
+  .chart .card .card-status{border-radius:4px;padding:2px 4px;background:#f3e9df;color:#744931;font-size:12px;font-weight:750;white-space:nowrap}
+  .sheet .footer{margin-top:4px;padding-top:6px}
+  .chart .standard-badge{min-width:24px;height:22px;font-size:14px}
+</style>
+
+<style>
+  body { display: flex; flex-direction: column; min-height: 0; height: 100dvh; overflow: hidden; }
+  body > .toolbar { position: static; flex: none; flex-wrap: wrap; gap: 6px 12px; padding: 6px 12px; min-height: 0; box-shadow: none; }
+  .toolbar .brand, .toolbar .matrix-switch, .toolbar #editBtn, .toolbar button[onclick], body > .notice { display: none; }
+  .toolbar .controls, .toolbar .zoom-controls { max-width: 100%; }
+  .toolbar .controls { order: initial; width: auto; }
+  .toolbar input[type="range"] { min-width: 44px; width: clamp(44px, 12vw, 118px); }
+  body > .viewer { flex: 1; height: auto; min-height: 0; }
+  body > .viewer[hidden] { display: none; }
+  body > .catalog { min-height: 0; margin: 0; overflow: auto; }
+  body > .help, body > .helpbar { margin: 7px 10px 0; }
+  @media print { body { display: block; height: auto; overflow: visible; } }
+</style>
+
+<style>
+  .toolbar .brand { display: flex; width: auto; }
+  .toolbar .matrix-switch { display: inline-block; }
+  @media (max-width: 850px) {
+    .toolbar .brand { order: -2; }
+    .toolbar .matrix-switch { order: -1; }
+  }
+</style>
+  <script type="module" crossorigin src="./assets/index-Zy7lVia4.js"></script>
+</head>
+<body>
+<header class="toolbar"><div class="brand"><span class="brand-mark">自</span><div><strong>自营充电宝</strong><small>15 个品 · 29 条 SKU 清单</small></div></div><div class="controls"><button id="minus" title="快捷键 -">−</button><input id="range" type="range" min="5" max="400" step="1" value="100" aria-label="缩放"><button id="plus" title="快捷键 +">＋</button><output id="zoomLabel">100%</output><button id="fit">一屏全览</button><button id="reset">实际大小</button></div><div class="matrix-view" role="group" aria-label="自营矩阵横轴"><button type="button" data-axis="power" aria-pressed="true">按功率</button><button type="button" data-axis="series" aria-pressed="false">按系列</button></div><input id="search" class="search" type="search" placeholder="搜索产品 / 型号 / SKU" aria-label="搜索产品、型号或 SKU"></header>
+<div class="notice">京东标价核对于 2026-12-04，取商品页显示的标价。</div>
+<div class="help">单击产品图片看详细参数及文档 · 放大后左键拖动或滑动 · 快捷键 ＋ 放大、－ 缩小、0 一屏全览</div>
+<div class="viewer" id="viewer"><div class="stage" id="stage"><main class="sheet" id="sheet"><div class="sheet-heading"><h1>自营充电宝产品矩阵</h1><p class="subtitle" id="summary"></p></div><div class="legend"><span id="axisNote">多功率按最高档归列，价格区间按最低标价定位</span><span>新 = 有新国标依据</span></div><div class="chart" id="chart"><div class="axis-title">价格 / 元 ↑</div><div class="yaxis"></div><div class="plot" id="plot"></div><div class="xaxis" id="xaxis">功率档位 / W →</div></div><footer class="footer"><span>商品清单：用户提供 · 产品资料：飞书“移动电源培训资料”</span><span>京东标价不含活动优惠，核对日期见商品详情</span></footer></main></div></div>
+<dialog id="dialog" class="product-detail" aria-labelledby="detailTitle">
+  <div class="dialog-head"><h2 id="detailTitle"></h2><button type="button" id="close" autofocus>关闭</button></div>
+  <div class="dialog-body">
+    <figure class="detail-media"><div class="dialog-photo" id="detailPhoto"></div><figcaption id="photoSource"></figcaption><div id="skuPhotos" class="sku-photos" aria-label="SKU 图片和标价"></div></figure>
+    <section class="detail-copy">
+      <h3>产品参数与对标</h3><dl id="details"></dl>
+      <section class="docs"><h3>参数文档与商品页</h3><div id="docLinks"></div><p class="dialog-note">飞书文档按原有权限开放，需登录核对。</p></section>
+    </section>
+  </div>
+</dialog>
+</body>
+</html>
